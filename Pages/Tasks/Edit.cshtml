@@ -1,0 +1,53 @@
+@page "{id:int}"
+@model TaskOrganizer.Pages.Tasks.EditModel
+@{
+    ViewData["Title"] = "Editar tarea";
+}
+
+<h1 class="mb-4">Editar tarea</h1>
+
+<div class="composer" style="max-width: 32rem;">
+    <form method="post">
+        <input type="hidden" asp-for="Task.Id" />
+        <div class="mb-3">
+            <label class="form-label">Título</label>
+            <input asp-for="Task.Title" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Descripción</label>
+            <textarea asp-for="Task.Description" class="form-control"></textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Urgencia</label>
+            <select asp-for="Task.Urgency" class="form-select">
+                <option value="@TaskOrganizer.Models.UrgencyLevel.SuperUrgente">Súper urgente</option>
+                <option value="@TaskOrganizer.Models.UrgencyLevel.Urgente">Urgente</option>
+                <option value="@TaskOrganizer.Models.UrgencyLevel.Personalizado">Fecha específica</option>
+            </select>
+        </div>
+        <div class="mb-4">
+            <label class="form-label">Fecha límite</label>
+            <input asp-for="Task.DueDate" type="datetime-local" class="form-control" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Cantidad</label>
+            <input asp-for="Task.Quantity" class="form-control" placeholder="Ej. 20, $500, 15 correos" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Reportar a</label>
+            <input asp-for="Task.ReportTo" class="form-control" placeholder="Personas a quien reportar" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Correos relacionados</label>
+            <input asp-for="Task.RelatedEmails" class="form-control" placeholder="Opcional" />
+        </div>
+        <div class="mb-4">
+            <label class="form-label">Teléfonos relacionados</label>
+            <input asp-for="Task.RelatedPhones" class="form-control" placeholder="Opcional" />
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            <a href="/Tasks" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,28 @@
+@model TaskOrganizer.Models.TaskItem
+@{
+    var hasMeta = !string.IsNullOrWhiteSpace(Model.Quantity)
+        || !string.IsNullOrWhiteSpace(Model.ReportTo)
+        || !string.IsNullOrWhiteSpace(Model.RelatedEmails)
+        || !string.IsNullOrWhiteSpace(Model.RelatedPhones);
+}
+@if (hasMeta)
+{
+    <div class="task-card__meta">
+        @if (!string.IsNullOrWhiteSpace(Model.Quantity))
+        {
+            <span class="task-card__meta-item"><span class="task-card__meta-label">Cantidad</span>@Model.Quantity</span>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.ReportTo))
+        {
+            <span class="task-card__meta-item"><span class="task-card__meta-label">Reporta a</span>@Model.ReportTo</span>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.RelatedEmails))
+        {
+            <span class="task-card__meta-item"><span class="task-card__meta-label">Correos</span>@Model.RelatedEmails</span>
+        }
+        @if (!string.IsNullOrWhiteSpace(Model.RelatedPhones))
+        {
+            <span class="task-card__meta-item"><span class="task-card__meta-label">Teléfonos</span>@Model.RelatedPhones</span>
+        }
+    </div>
+}

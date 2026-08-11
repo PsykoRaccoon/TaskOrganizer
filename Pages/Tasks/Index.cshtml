@@ -1,0 +1,155 @@
+@page
+@model TaskOrganizer.Pages.Tasks.IndexModel
+@{
+    ViewData["Title"] = "Mis tareas";
+}
+
+@section Head {
+    <meta http-equiv="refresh" content="300">
+}
+
+<h1 class="mb-4">Mis tareas</h1>
+
+<div class="composer">
+    <div class="composer-heading">Agregar tarea</div>
+    <form method="post" asp-page-handler="Create">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label">Tarea</label>
+                <input asp-for="NewTask.Title" class="form-control" placeholder="¿Qué hay que hacer?" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Descripción</label>
+                <input asp-for="NewTask.Description" class="form-control" placeholder="Opcional" />
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Urgencia</label>
+                <select asp-for="NewTask.Urgency" class="form-select">
+                    <option value="@TaskOrganizer.Models.UrgencyLevel.SuperUrgente">Súper urgente</option>
+                    <option value="@TaskOrganizer.Models.UrgencyLevel.Urgente">Urgente</option>
+                    <option value="@TaskOrganizer.Models.UrgencyLevel.Personalizado">Fecha específica</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Fecha límite</label>
+                <input asp-for="NewTask.DueDate" type="datetime-local" class="form-control" />
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-primary w-100">Agregar</button>
+            </div>
+        </div>
+
+        <details class="composer-more">
+            <summary>Más detalles (opcional)</summary>
+            <div class="row g-2 mt-1">
+                <div class="col-md-3">
+                    <label class="form-label">Cantidad</label>
+                    <input asp-for="NewTask.Quantity" class="form-control" placeholder="Ej. 20, $500, 15 correos" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Reportar a</label>
+                    <input asp-for="NewTask.ReportTo" class="form-control" placeholder="Personas a quien reportar" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Correos relacionados</label>
+                    <input asp-for="NewTask.RelatedEmails" class="form-control" placeholder="Opcional" />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Teléfonos relacionados</label>
+                    <input asp-for="NewTask.RelatedPhones" class="form-control" placeholder="Opcional" />
+                </div>
+            </div>
+        </details>
+    </form>
+</div>
+
+<div class="board">
+    <div class="board-col board-col--critical">
+        <div class="board-col__head">
+            <span class="board-col__title">Súper urgente</span>
+            <span class="board-col__count">@Model.SuperUrgentTasks.Count</span>
+        </div>
+        <div class="board-col__body">
+            @if (Model.SuperUrgentTasks.Count == 0)
+            {
+                <div class="empty-slot">Nada en cola</div>
+            }
+            @foreach (var task in Model.SuperUrgentTasks)
+            {
+                <partial name="_TaskCard" model="task" />
+            }
+        </div>
+    </div>
+    <div class="board-col board-col--warning">
+        <div class="board-col__head">
+            <span class="board-col__title">Urgente</span>
+            <span class="board-col__count">@Model.UrgentTasks.Count</span>
+        </div>
+        <div class="board-col__body">
+            @if (Model.UrgentTasks.Count == 0)
+            {
+                <div class="empty-slot">Nada en cola</div>
+            }
+            @foreach (var task in Model.UrgentTasks)
+            {
+                <partial name="_TaskCard" model="task" />
+            }
+        </div>
+    </div>
+    <div class="board-col board-col--scheduled">
+        <div class="board-col__head">
+            <span class="board-col__title">Con fecha</span>
+            <span class="board-col__count">@Model.ScheduledTasks.Count</span>
+        </div>
+        <div class="board-col__body">
+            @if (Model.ScheduledTasks.Count == 0)
+            {
+                <div class="empty-slot">Nada en cola</div>
+            }
+            @foreach (var task in Model.ScheduledTasks)
+            {
+                <partial name="_TaskCard" model="task" />
+            }
+        </div>
+    </div>
+</div>
+
+<section class="secondary-section secondary-section--alert">
+    <div class="secondary-section__head">
+        <span class="secondary-section__title">Expiradas</span>
+        <span class="board-col__count">@Model.ExpiredTasks.Count</span>
+    </div>
+    @if (Model.ExpiredTasks.Count == 0)
+    {
+        <div class="empty-slot">Ninguna tarea vencida</div>
+    }
+    else
+    {
+        <div class="card-row">
+            @foreach (var task in Model.ExpiredTasks)
+            {
+                <partial name="_ExpiredTaskCard" model="task" />
+            }
+        </div>
+    }
+</section>
+
+<details class="secondary-section">
+    <summary class="secondary-section__head">
+        <span class="secondary-section__title">Completadas</span>
+        <span class="board-col__count">@Model.CompletedTasks.Count</span>
+    </summary>
+    @if (Model.CompletedTasks.Count == 0)
+    {
+        <div class="empty-slot">Aún no completas nada</div>
+    }
+    else
+    {
+        <div class="card-row">
+            @foreach (var task in Model.CompletedTasks)
+            {
+                <partial name="_CompletedTaskCard" model="task" />
+            }
+        </div>
+    }
+</details>

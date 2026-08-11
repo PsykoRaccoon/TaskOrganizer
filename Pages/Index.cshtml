@@ -1,0 +1,28 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<div class="hero">
+    <div class="hero-eyebrow">Organizador de tareas</div>
+    <h1>Manten tus pendientes en orden.</h1>
+    <p class="lead">TaskOrganizer ordena tus pendientes por urgencia, no por fecha de creación. Tres niveles, un solo vistazo.</p>
+
+    <div class="signal-legend">
+        <div class="signal-legend__item signal-legend__item--critical">
+            <span class="dot-label">Súper urgente</span>
+            <p>Lo que no puede esperar. Va primero, siempre.</p>
+        </div>
+        <div class="signal-legend__item signal-legend__item--warning">
+            <span class="dot-label">Urgente</span>
+            <p>Importante, pero con un poco de margen.</p>
+        </div>
+        <div class="signal-legend__item signal-legend__item--scheduled">
+            <span class="dot-label">Con fecha</span>
+            <p>Tiene un límite claro en el calendario.</p>
+        </div>
+    </div>
+
+    <a asp-page="/Tasks/Index" class="btn btn-primary btn-lg px-4">Ver mis tareas</a>
+</div>

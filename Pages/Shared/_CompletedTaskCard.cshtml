@@ -1,0 +1,18 @@
+@model TaskOrganizer.Models.TaskItem
+
+<div class="task-card task-card--completed">
+    <h5 class="task-card__title">@Model.Title</h5>
+    @if (!string.IsNullOrWhiteSpace(Model.Description))
+    {
+        <p class="task-card__desc">@Model.Description</p>
+    }
+    <partial name="_TaskMeta" model="Model" />
+    <div class="task-card__actions">
+        <form method="post" asp-page-handler="ToggleComplete" asp-route-id="@Model.Id">
+            <button type="submit" class="btn-chip">Reabrir</button>
+        </form>
+        <form method="post" asp-page-handler="Delete" asp-route-id="@Model.Id">
+            <button type="submit" class="btn-chip btn-chip--danger">Eliminar</button>
+        </form>
+    </div>
+</div>

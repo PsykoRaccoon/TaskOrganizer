@@ -1,0 +1,50 @@
+@model TaskOrganizer.Models.TaskItem
+@{
+    var overdue = Model.DueDate is DateTime due ? DateTime.Now - due : TimeSpan.Zero;
+
+    string relative;
+    if (overdue.TotalMinutes < 1)
+    {
+        relative = "Venció justo ahora";
+    }
+    else if (overdue.TotalHours < 1)
+    {
+        var minutes = (int)overdue.TotalMinutes;
+        relative = $"Venció hace {minutes} minuto{(minutes == 1 ? "" : "s")}";
+    }
+    else if (overdue.TotalDays < 1)
+    {
+        var hours = (int)overdue.TotalHours;
+        relative = $"Venció hace {hours} hora{(hours == 1 ? "" : "s")}";
+    }
+    else
+    {
+        var days = (int)overdue.TotalDays;
+        relative = $"Venció hace {days} día{(days == 1 ? "" : "s")}";
+    }
+
+    var exactTime = Model.DueDate?.ToString("dd MMM, HH:mm");
+    var overdueText = $"{relative} · {exactTime}";
+}
+
+<div class="task-card task-card--expired">
+    <h5 class="task-card__title">@Model.Title</h5>
+    @if (!string.IsNullOrWhiteSpace(Model.Description))
+    {
+        <p class="task-card__desc">@Model.Description</p>
+    }
+    <span class="task-card__due task-card__due--expired">@overdueText</span>
+    <partial name="_TaskMeta" model="Model" />
+
+    <form method="post" asp-page-handler="Reschedule" asp-route-id="@Model.Id" class="task-card__reschedule">
+        <input type="datetime-local" name="newDueDate" class="form-control form-control-sm" required />
+        <button type="submit" class="btn-chip btn-chip--reschedule">Reagendar</button>
+    </form>
+
+    <div class="task-card__actions">
+        <a href="/Tasks/Edit/@Model.Id" class="btn-chip">Editar</a>
+        <form method="post" asp-page-handler="Delete" asp-route-id="@Model.Id">
+            <button type="submit" class="btn-chip btn-chip--danger">Eliminar</button>
+        </form>
+    </div>
+</div>
