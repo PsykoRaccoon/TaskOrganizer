@@ -2,7 +2,7 @@
 
 A task manager built with ASP.NET Core Razor Pages, Entity Framework Core and SQL Server, where tasks re-sort themselves by urgency as their deadline gets closer. Each user signs in and only ever sees their own board.
 
-**Live demo:** https://taskorganizer-victor.azurewebsites.net/
+[Live demo](https://taskorganizer-victor.azurewebsites.net/)
 
 ## Screenshot
 
